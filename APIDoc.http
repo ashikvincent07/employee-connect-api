@@ -1,0 +1,21 @@
+# api call for list employees
+###
+GET http://127.0.0.1:8000/employee/
+Accept: application/json
+
+
+# api call for add employee
+###
+POST http://127.0.0.1:8000/employee/
+Content-Type: application/json
+
+{
+    "name" : "Sarath",
+    "department" : "sales",
+    "salary" : 32000,
+    "location" : "Amballur",
+    "experience" : 3,
+    "age" : 24,
+    "email" : "sarath@gmail.com",
+    "phone" : "8998453825"
+}
