@@ -17,9 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from employee.views import EmployeeCreateListView
+from employee.views import EmployeeCreateListView, EmployeeRetrieveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('employee/', EmployeeCreateListView.as_view()),
+    path('employee/<int:pk>/', EmployeeRetrieveUpdateDeleteView.as_view()),
 ]

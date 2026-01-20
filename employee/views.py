@@ -35,4 +35,38 @@ class EmployeeCreateListView(View):
         )
 
         return JsonResponse({"message" : "created", "status" : "201"})
+    
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class EmployeeRetrieveUpdateDeleteView(View):
+
+    def get(self, request, *args, **kwargs):
+
+        id = kwargs.get("pk")
+
+        data = list(Employee.objects.filter(id = id).values())
+
+        return JsonResponse({"message" : data, "status" : "200ok"})
+    
+
+    def put(self, request, *args, **kwargs):
+
+        id = kwargs.get("pk")
+
+        data = loads(request.body)
+
+        Employee.objects.filter(id = id).update(**data)
+
+        return JsonResponse({"message" : "updated", "status" : "200 ok"})
+    
+
+    def delete(self, request, *args, **kwargs):
+
+        id = kwargs.get("pk")
+
+        Employee.objects.filter(id = id).delete()
+
+        return JsonResponse({"message" : "deleted", "status" : "200 ok"})
+
 

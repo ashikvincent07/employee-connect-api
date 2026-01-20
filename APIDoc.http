@@ -10,12 +10,37 @@ POST http://127.0.0.1:8000/employee/
 Content-Type: application/json
 
 {
-    "name" : "Sarath",
-    "department" : "sales",
-    "salary" : 32000,
-    "location" : "Amballur",
-    "experience" : 3,
-    "age" : 24,
-    "email" : "sarath@gmail.com",
-    "phone" : "8998453825"
+    "name": "Lakshmi",
+    "department": "admin",
+    "salary": 31000,
+    "location": "Tirunelveli",
+    "experience": 3,
+    "age": 24,
+    "email": "lakshmi@gmail.com",
+    "phone": "8877665544"
 }
+
+
+
+# api call for retrieve employee
+###
+GET http://127.0.0.1:8000/employee/6/
+Accept: application/json
+
+
+# api call for update employee
+###
+PUT http://127.0.0.1:8000/employee/6/
+Content-Type: application/json
+
+{
+    "salary": 35000,
+    "location": "Tirunelveli"
+}
+
+
+
+# api call for delete employee
+###
+DELETE http://127.0.0.1:8000/employee/8/
+Content-Type: application/json
